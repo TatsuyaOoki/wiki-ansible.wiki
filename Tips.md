@@ -86,4 +86,18 @@ $
 3. playbookを実行する\
 --ask-vault-pass または -J オプションを付与し、vaultのパスワードを入力する
 
+## 設定ファイルの確認
 
+ansibleの設定ファイルは以下のPathに作成する\
+※優先度高い順に記載
+
+1. `ANSIBLE_CONFIG`環境変数で指定された値
+2. `./ansible.cfg`（カレントディレクトリ内）
+3. `~/ansible.cfg`（ホームディレクトリ内）
+4. `/etc/ansible/ansible.cfg`
+
+現在適用されている設定値の確認には、以下のコマンドを実行する
+```shell
+ansible-config dump
+ansible-config dump --only-changed # デフォルトから変更している設定値のみを抽出
+```
