@@ -101,3 +101,19 @@ ansibleの設定ファイルは以下のPathに作成する\
 ansible-config dump
 ansible-config dump --only-changed # デフォルトから変更している設定値のみを抽出
 ```
+<details><summary>実行例</summary>
+
+```
+$ ansible-config dump --only-changed
+CALLBACKS_ENABLED(/workspaces/ansible-windows/ansible.cfg) = ['timer']
+CONFIG_FILE() = /workspaces/ansible-windows/ansible.cfg
+DEFAULT_HOST_LIST(/workspaces/ansible-windows/ansible.cfg) = ['/workspaces/ansible-windows/inventories/inventory.yml']
+DEFAULT_VAULT_PASSWORD_FILE(/workspaces/ansible-windows/ansible.cfg) = /workspaces/ansible-windows/ansible_vault_pass.txt
+DUPLICATE_YAML_DICT_KEY(/workspaces/ansible-windows/ansible.cfg) = error
+INVENTORY_ANY_UNPARSED_IS_FAILED(/workspaces/ansible-windows/ansible.cfg) = True
+
+GALAXY_SERVERS:
+$ 
+```
+
+</details>
