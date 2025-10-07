@@ -12,4 +12,5 @@ Ansibleでの操作対象ノードにエージェントを追加インストー�
 SSH接続が可能であればすぐに自動化に取り組むことができます。
 
 > [!WARNING]
-> ただし、Ansibleのバージョンに対応するPython(Linux)、PowerShell(Windows)が必要です。
+> ただし、Ansibleのバージョンに対応するPython(Linux)、PowerShell(Windows)が必要です。\
+> https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html#ansible-core-support-matrix
