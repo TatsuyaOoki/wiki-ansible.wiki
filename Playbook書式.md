@@ -1,8 +1,8 @@
 # 
 ```yaml
 ---
-- name: Setup Zabbix server
-  hosts: zabbix_servers
+- name: Setup hostname
+  hosts: rhel_servers
   become: true
   tasks:
     - name: Check hostname
