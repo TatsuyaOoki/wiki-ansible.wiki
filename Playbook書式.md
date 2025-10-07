@@ -1,27 +1,21 @@
 # 
+Ansible Playbookは、一連の処理をYAML形式で記述したファイルです。
+指定したホストやグループに対して自動的に実行するタスクのリストを定義します。
+
 ```yaml
 ---
-- name: Setup hostname
-  hosts: rhel_servers
-  become: true
-  tasks:
-    - name: Check hostname
-      ansible.builtin.debug:
-        var: ansible_facts['hostname']
-
-    - name: Host Name Settings
-      ansible.builtin.hostname:
-        name: "{{ inventory_hostname }}"
-
-    - name: Get hostname
-      ansible.builtin.setup:
-        filter:
-          - "ansible_hostname"
-      register: result_hostname
-
-    - name: Check hostname
-      ansible.builtin.assert:
-        that:
-          - result_hostname.ansible_facts.ansible_hostname == inventory_hostname
-        fail_msg: "Host name is not as expected"
+- name: Update web servers # Playbook名
+  hosts: webservers # 実行対象のグループ/ホスト
+  become: true # すべてのタスクを特権で実行
+ 
+  tasks: # 実行する処理。上から順番に実行される
+    - name: Ensure apache is at the latest version
+      ansible.builtin.yum: # yumモジュールで最新のパッケージを導入
+        name: httpd
+        state: latest
+    - name: Write the apache config file
+      ansible.builtin.template: # templateモジュールでapache設定ファイルを動的に生成
+        src: /srv/httpd.j2
+        dest: /etc/httpd.conf
+        mode: "0644"
 ```
