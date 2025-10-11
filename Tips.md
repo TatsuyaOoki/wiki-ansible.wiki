@@ -4,12 +4,18 @@ vars/main.yml内での変数定義にはjinja2構文を使用することが可�
 これにより、if文を使用することができる。
 
 ```yaml
+---
 test_path: >-
-  {%- if os_type == 'linux' -%}linux.txt
-  {%- elif 'win2019_group' in group_names -%}win2019.txt
-  {%- elif 'win2022_group' in group_names -%}win2022.txt
-  {%- else -%}default.txt
+  {%- if os_type == 'linux' -%}
+    linux.txt
+  {%- elif 'win2019_group' in group_names -%}
+    win2019.txt
+  {%- elif 'win2022_group' in group_names -%}
+    win2022.txt
+  {%- else -%}
+    default.txt
   {%- endif -%}
+
 ```
 
 > [!IMPORTANT]
