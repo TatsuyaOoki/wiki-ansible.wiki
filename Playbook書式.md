@@ -1,5 +1,6 @@
-# 
-Ansible Playbookは、一連の処理をYAML形式で記述したファイルです。
+# Playbook
+
+Ansible Playbookは、一連の処理をYAML形式で記述したファイルです。\
 指定したホストやグループに対して自動的に実行するタスクのリストを定義します。
 
 ```yaml
@@ -19,3 +20,19 @@ Ansible Playbookは、一連の処理をYAML形式で記述したファイルで
         dest: /etc/httpd.conf
         mode: "0644"
 ```
+
+## 各セクションの説明
+
+Playbook実行部
+
+```yaml
+- name: Update web servers
+  hosts: webservers
+  become: true
+```
+
+- name: Playbookの名前を入力します。処理内容に応じてわかりやすい名前を設定するとよいです。
+- hosts: Playbookでの操作対象のホスト/グループを指定します。ここで指定するホスト名は、OS上で設定されているものではなく、インベントリファイルで設定したホスト名となります。
+- become: タスクを特権で実行する場合はtrueを指定します。
+
+
