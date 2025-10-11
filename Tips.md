@@ -23,8 +23,23 @@ test_path: >-
 > 未定義の変数を条件分岐で使用すると、変数の値が "VARIABLE IS NOT DEFINED!" となってしまう。\
 > group_namesなどのmagic変数のみ使用する場合は特に気にしなくてよい。
 
+***
 
+## untilによるリトライ機能の実装
 
+タスクに`until`で条件を付与することで、条件が`True`になるまでリトライを行うことができる。
+retriesでリトライする最大数、delayでリトライのインターバルを設定することが可能。
+
+```yaml
+- name: Wait for web service to be ready
+  ansible.builtin.uri:
+    url: http://localhost:8080/health
+    status_code: 200
+  register: result
+  until: result.status == 200
+  retries: 10
+  delay: 5
+```
 
 ***
 
