@@ -1,4 +1,24 @@
+## jinja2による動的な変数
+
+vars/main.yml内での変数定義にはjinja2構文を使用することが可能
+これにより、if文を使用することができる。
+
+```yaml
+test_path: >-
+  {%- if os_type == 'linux' -%}linux.txt
+  {%- elif 'win2019_group' in group_names -%}win2019.txt
+  {%- elif 'win2022_group' in group_names -%}win2022.txt
+  {%- else -%}default.txt
+  {%- endif -%}
+```
+
+> [!IMPORTANT]
+> 上記の例だと `os_type` が何かしらの値で定義されている必要がある。
+> 未定義の変数を条件分岐で使用すると、変数の値が "VARIABLE IS NOT DEFINED!" となってしまう。
+
+
 ## ArgumentSpecs
+
 Ansible 2.11以降は、meta/argument_specs.ymlに変数の仕様を定義することで、検証を有効にすることができる。\
 これにより、Roleの実行前に変数を検証を行い、期待通りでない場合は処理が開始される前に異常終了とすることができる。\
 https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html#role-argument-validation
