@@ -53,8 +53,8 @@ copyモジュールを使用した際に、`mode`を指定しない場合、以�
   ansible.builtin.copy:
     src: /srv/myfiles/foo.conf
     dest: /etc/foo.conf
-    owner: "{{ foo_stat.stat.gr_name }}"
-    group: "{{ foo_stat.stat.pw_name }}"
+    owner: "{{ foo_stat.stat.pw_name }}"
+    group: "{{ foo_stat.stat.gr_name }}"
     mode: preserve
     remote_src: true
 ```
