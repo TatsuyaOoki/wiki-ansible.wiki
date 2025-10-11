@@ -1,3 +1,30 @@
+## win_copy でUNCパスを指定する
+
+`win_copy`でUNCパスを指定すると、NTLM認証を使用している場合はダブルホップ問題によってエラーになる場合がある。
+その際は、以下のようにパラメータを指定することで実行が可能となる。
+
+```yml
+- name: Copy application config file
+  win_copy:
+    src: \\fs\share\app\app.config
+    dest: C:\app\app.config
+    remote_src: true
+  become: true
+  become_method: runas
+  become_flags: logon_type=new_credentials logon_flags=netcredentials_only
+  vars:
+    ansible_become_user: '{{ ansible_user }}'
+    ansible_become_pass: '{{ ansible_password }}'
+```
+※`ansible_become_user`はfsでの認証に使用される資格情報
+
+
+https://www.redhat.com/ja/blog/making-double-hop-windows-ansible
+
+
+***
+
+
 ## copyモジュールでパーミッションをコピー元と同一にする
 
 copyモジュールを使用した際に、`mode`を指定しない場合、以下のような挙動となる。
