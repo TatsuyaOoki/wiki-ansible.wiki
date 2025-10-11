@@ -17,6 +17,8 @@ test_path: >-
 > 未定義の変数を条件分岐で使用すると、変数の値が "VARIABLE IS NOT DEFINED!" となってしまう。
 
 
+***
+
 ## ArgumentSpecs
 
 Ansible 2.11以降は、meta/argument_specs.ymlに変数の仕様を定義することで、検証を有効にすることができる。\
