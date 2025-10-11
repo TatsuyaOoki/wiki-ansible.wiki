@@ -1,6 +1,6 @@
 ## jinja2による動的な変数
 
-vars/main.yml内での変数定義にはjinja2構文を使用することが可能
+vars/main.yml内での変数定義にはjinja2構文を使用することが可能\
 これにより、if文を使用することができる。
 
 ```yaml
