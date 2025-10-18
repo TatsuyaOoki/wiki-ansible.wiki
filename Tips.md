@@ -46,7 +46,7 @@ retriesでリトライする最大数、delayでリトライのインターバ�
 ## ArgumentSpecs
 
 Ansible 2.11以降は、meta/argument_specs.ymlに変数の仕様を定義することで、検証を有効にすることができる。\
-これにより、Roleの実行前に変数を検証を行い、期待通りでない場合は処理が開始される前に異常終了とすることができる。\
+これにより、Roleの実行前に変数の検証を行い、期待通りでない場合は処理が開始される前に異常終了とすることができる。\
 https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html#role-argument-validation
 
 記述例は以下の通り
